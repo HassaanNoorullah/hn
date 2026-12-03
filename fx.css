@@ -1,0 +1,56 @@
+.lead a{color:var(--ac);text-decoration:underline;text-underline-offset:3px}
+#prog{position:fixed;top:0;left:0;right:0;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:0 50%;z-index:40;box-shadow:0 0 10px var(--ac)}
+.hero{position:relative;overflow:hidden}.hero .wrap{position:relative;z-index:2}
+.hero .wrap.tw{display:block;margin-top:56px}
+.hgrid{position:absolute;left:-50%;right:-50%;bottom:-8%;height:62%;background-image:linear-gradient(rgba(6,182,212,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(6,182,212,.22) 1px,transparent 1px);background-size:56px 56px;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000,transparent 80%);mask-image:linear-gradient(to top,#000,transparent 80%);animation:gm 5s linear infinite;pointer-events:none}
+@keyframes gm{to{transform:perspective(520px) rotateX(64deg) translateY(56px)}}
+#mesh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.spot{position:absolute;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;background:radial-gradient(circle,rgba(6,182,212,.17),transparent 62%);pointer-events:none;will-change:transform;transform:translate3d(70%,30%,0)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em}.w>span{display:inline-block;animation:up .85s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes up{from{transform:translateY(110%)}}
+.ld{animation:fu .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms) backwards}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}}
+.insp{will-change:transform;transition:box-shadow .3s}
+.tele{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;background:rgba(17,17,20,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tele>div{padding:16px 20px;border-left:1px solid var(--line)}.tele>div:first-child{border-left:0}
+.tele b{display:block;font:500 1.05rem var(--m);color:var(--tx);white-space:nowrap}
+.tele span{display:flex;align-items:center;gap:8px;font:12px var(--m);color:var(--mu);margin-top:4px}
+.tele span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac);animation:pl 2s ease-in-out infinite}
+@keyframes pl{50%{opacity:.25}}
+.card{position:relative;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .25s,box-shadow .25s}
+.card:hover{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),#67e8f9,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--gx,50%) var(--gy,50%),rgba(6,182,212,.1),transparent 70%)}
+.card:hover::before,.card:hover::after{opacity:1}
+.thumb img,.thumb .ph{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.card:hover .thumb img,.card:hover .thumb .ph{transform:scale(1.07)}
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+.edu-card{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--panel);display:flex;gap:18px;align-items:center}
+.edu-card .ic{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--ac);background:var(--ac2);display:grid;place-items:center;font:500 13px var(--m);color:var(--ac)}
+.edu-card h3{font-size:1.05rem}.edu-card p{color:var(--mu);font-size:15px}.edu-card .meta{font:13px var(--m);color:var(--ac)}
+@media(max-width:860px){.tele{grid-template-columns:1fr 1fr}.tele>div:nth-child(3){border-left:0}.tele>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){.hgrid{animation:none}.js .rv{opacity:1;transform:none}}
+
+/* ---- Brands section ---- */
+#brands{padding:52px 0;border-top:1px solid var(--line)}
+#brands .wrap{margin-bottom:20px}
+#brands-strip{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.br-row{overflow:hidden;white-space:nowrap;margin-top:14px}
+.br-track{display:inline-flex;align-items:center;will-change:transform}
+.br-item{display:inline-flex;align-items:center;justify-content:center;padding:14px 32px;height:80px;flex:none;border-right:1px solid var(--line)}
+.br-item img{max-width:120px;max-height:48px;width:auto;height:auto;object-fit:contain;opacity:.75;transition:opacity .35s,transform .35s}
+.br-item:hover img{opacity:1;transform:scale(1.1)}
+.br-row:not(:has(.br-track)){display:flex;flex-wrap:wrap;justify-content:center;gap:20px 32px;padding:0 24px;white-space:normal}
+.br-row:not(:has(.br-track)) .br-item{padding:0;border:none}
+
+
+/* section divider: cyan network canvas now lives behind every section (see #netbg);
+   this hairline just marks the seam, with real space before the heading */
+#projects::before,#tech::before,#expertise::before,#experience::before,#about::before,#contact::before{
+  content:"";display:block;height:1px;margin-bottom:clamp(40px,6vw,64px);
+  background:linear-gradient(90deg,transparent,rgba(6,182,212,.18) 30%,rgba(139,92,246,.14) 70%,transparent)}
+
+/* ---- Full-page network background (netbg.js) ---- */
+#netbg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--bg);pointer-events:none}
+@media(prefers-reduced-motion:reduce){#netbg{display:none}}
